@@ -2,21 +2,5 @@
   "schema": 1,
   "name": "造物台插件市场",
   "updated": "2026-12-25",
-  "plugins": [
-    {
-      "id": "demo.opening-hooks",
-      "name": "示例插件 · 短视频开场钩子",
-      "version": "0.1.0",
-      "description": "给短剧/漫剧加一个技能：5 种开场钩子写法，写第一集、第一段或黄金三秒时可直接套用。纯内容包，不执行代码。",
-      "author": "造物台",
-      "license": "MIT",
-      "kind": "content",
-      "permissions": [
-        "skills"
-      ],
-      "sha256": "657e9d35e7e2a50fe6494c71f24a2a7473451658ef524c238db6bae9b120c28f",
-      "size": 2983,
-      "download_url": "https://github.com/liuyi1261/zaowutai-plugins/releases/download/v0.1.0/demo.opening-hooks-0.1.0.zip"
-    }
-  ]
+  "plugins": []
 }
