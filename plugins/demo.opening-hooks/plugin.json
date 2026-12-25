@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "demo.opening-hooks",
+  "name": "示例插件 · 短视频开场钩子",
+  "version": "0.1.0",
+  "kind": "content",
+  "permissions": ["skills"],
+  "author": "造物台",
+  "license": "MIT",
+  "description": "给短剧/漫剧加一个技能：5 种开场钩子写法，写第一集、第一段或黄金三秒时可直接套用。纯内容包，不执行代码。",
+  "homepage": "https://github.com/liuyi1261/zaowutai-plugins"
+}
