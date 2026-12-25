@@ -1,45 +1,52 @@
 # 造物台 Creation Studio · 插件市场（公开）
 
-这是造物台「设置 → 插件」页读取的公开静态索引仓库，只放插件索引、说明和插件包；
-**不放密钥、客户项目、授权数据、模型或安装包**。
+这是造物台「设置 → 插件」页读取的公开静态索引仓库：只放插件索引和说明；
+**不放密钥、客户项目、授权数据、模型或安装包**。插件包可以放在本仓库的 Release，也可以放在插件自己的 GitHub 仓库 Release（通过 `repo` 字段声明）。
 
 - 索引：`index.json`
-- 插件包：`plugins/*.zip`
-- **当前暂无已上架插件**：验收用的示例包已撤回，`plugins` 为空；上架真实插件后会在这里和 `index.json` 列出。
-- 当前第一版只支持**内容插件（技能包）**：`plugin.json` + `skills/*.md`，纯数据、不执行代码。
-- 读屏/键鼠等工具插件以后另走独立进程协议，不放进这一版。
+- 当前已上架：**OFM 接入（Our Free Model）** `liuyi1261.ofm`（服务插件，1.0.0）
+  - 插件源码/说明：https://github.com/liuyi1261/zaowutai-plugin-ofm
+  - 下载包：https://github.com/liuyi1261/zaowutai-plugin-ofm/releases/download/v1.0.0/zaowutai-plugin-ofm-1.0.0.zip
+  - 它自带 OFM v3.2.6 standalone 服务与 Node 运行时，安装后自动启动、自动登记/切换 OFM 文本模型档；独立插件，非 OFM 官方发布。使用前请读插件 README 与许可证/第三方声明。
 
-## 插件包格式
+## 插件类型（插件宿主 v1）
 
-```text
-plugin.json
-README.md
-LICENSE
-skills/某个技能.md
-```
+- `kind: "content"`：内容插件（技能包，`plugin.json` + `skills/*.md`），纯数据不执行代码；权限只允许 `["skills"]`。
+- `kind: "service"`：服务插件（`schema: 2`、`api: 1`、`permissions: ["service"]`）；插件自带 exe/cmd 本地服务，造物台负责安装、启动、健康检查、日志、停用/卸载。**服务程序以当前用户权限运行，不是沙箱**，只安装信任来源。
+- 工具插件、界面插件暂未开放。
 
-`plugin.json` 字段示例：
+完整插件格式、manifest/service/contributions 字段与许可证要求见造物台主仓库 `说明\插件宿主规范_20261225.md`。
+
+## 索引条目格式（`index.json`）
 
 ```json
 {
   "schema": 1,
-  "id": "your.plugin",
-  "name": "你的插件名称",
-  "version": "0.1.0",
-  "kind": "content",
-  "permissions": ["skills"],
-  "author": "造物台",
-  "license": "MIT",
-  "description": "……",
-  "homepage": "https://github.com/liuyi1261/zaowutai-plugins"
+  "name": "造物台插件市场",
+  "updated": "2026-12-25",
+  "plugins": [
+    {
+      "id": "liuyi1261.ofm",
+      "name": "OFM 接入（Our Free Model）",
+      "version": "1.0.0",
+      "kind": "service",
+      "permissions": ["service"],
+      "author": "liuyi1261（造物台作者；独立插件）",
+      "license": "MIT + third-party (see plugin licenses)",
+      "description": "……",
+      "repo": "liuyi1261/zaowutai-plugin-ofm",
+      "download_url": "https://github.com/liuyi1261/zaowutai-plugin-ofm/releases/download/v1.0.0/zaowutai-plugin-ofm-1.0.0.zip",
+      "sha256": "64位小写sha256"
+    }
+  ]
 }
 ```
 
-规则：`id` 小写字母开头，只能含小写字母/数字/`._-`；`version` 版本号；`kind` 第一版只能是 `content`；
-`permissions` 只能是 `["skills"]`；`license` 必填（如 MIT）。技能文件放 `skills/*.md`，
-frontmatter 写 `name` / `description` / `whenToUse`。插件压缩包最多 5MB、最多 40 个技能。
+- 下载地址：旧内容插件可用本仓库 `releases/download/`、raw 或 jsDelivr；独立仓库插件写 `repo: "owner/repo"` 并让 `download_url` 以其 `https://github.com/<repo>/releases/download/` 开头。
+- `sha256` 必填，安装前校验；zip 内 `id/version/kind` 必须与市场条目一致。
+- 内容插件 zip ≤5MB；服务插件 zip ≤2GB。
+- 第三方插件作者：请在你的插件仓库与插件包内写清来源、作者、许可证、第三方声明；基于 GPL/AGPL 等 copyleft 代码的衍生插件须按原许可开源/提供源码，不得只改作者名。
 
 ## 许可
 
-`index.json` 采用 MIT 许可；第三方插件必须在各自 `plugin.json`
-和插件包内写清许可与版权声明。使用第三方开源代码改造时，请同时保留其原始版权与许可文本。
+`index.json` 与市场说明采用 MIT 许可；各插件按自己 `plugin.json` / 包内 LICENSE / 第三方声明执行。
