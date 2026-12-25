@@ -7,7 +7,7 @@
 - 当前已上架：**OFM 接入（Our Free Model）** `liuyi1261.ofm`（服务插件，1.0.0）
   - 插件源码/说明：https://github.com/liuyi1261/zaowutai-plugin-ofm
   - 下载包：https://github.com/liuyi1261/zaowutai-plugin-ofm/releases/download/v1.0.0/zaowutai-plugin-ofm-1.0.0.zip
-  - 它自带 OFM v3.2.6 standalone 服务与 Node 运行时，安装后自动启动、自动登记/切换 OFM 文本模型档；独立插件，非 OFM 官方发布。使用前请读插件 README 与许可证/第三方声明。
+  - 它自带 OFM v3.2.6 standalone 服务与 Node + Bun 运行时（全新机器无需另装 Bun；zip 约 92.6MB），安装后自动启动、自动登记/切换 OFM 文本模型档并接管旧手动档；独立插件，非 OFM 官方发布。使用前请读插件 README 与许可证/第三方声明。
 
 ## 插件类型（插件宿主 v1）
 
@@ -33,7 +33,7 @@
       "permissions": ["service"],
       "author": "liuyi1261（造物台作者；独立插件）",
       "license": "MIT + third-party (see plugin licenses)",
-      "description": "……",
+      "description": "自带 OFM 服务与 Node/Bun 运行时；安装后自动启动并登记/切换 OFM 文本模型档。",
       "repo": "liuyi1261/zaowutai-plugin-ofm",
       "download_url": "https://github.com/liuyi1261/zaowutai-plugin-ofm/releases/download/v1.0.0/zaowutai-plugin-ofm-1.0.0.zip",
       "sha256": "64位小写sha256"
